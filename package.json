@@ -1,0 +1,41 @@
+{
+  "name": "kumochi",
+  "version": "0.0.0",
+  "license": "MIT",
+  "type": "module",
+  "imports": {
+    "#*": "./agent/*",
+    "#evals/*": "./evals/*"
+  },
+  "scripts": {
+    "build": "eve build",
+    "deploy": "eve deploy",
+    "dev": "eve dev",
+    "eval": "eve eval",
+    "start": "eve start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test 'test/*.test.ts'",
+    "bridge": "node bridge/server.ts",
+    "kill": "node bridge/cli.ts kill",
+    "unkill": "node bridge/cli.ts unkill",
+    "status": "node bridge/cli.ts status",
+    "audit": "node bridge/cli.ts audit"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.106",
+    "@vercel/connect": "2.9.2",
+    "ai": "^7.1.4",
+    "crossws": "^0.4.17",
+    "eve": "^1.15.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.x",
+    "just-bash": "^3.6.4",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": "26.x"
+  },
+  "description": "Kumochi: an always-on voice companion built on the eve framework, with a phone PWA bridge and a scoped PC permission system."
+}

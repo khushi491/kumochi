@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f1b2e" />
+  <title>Kumochi</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Kumochi</h1>
+    <span id="conn" class="pill">disconnected</span>
+  </header>
+
+  <section id="pair" class="card">
+    <h2>Pair this phone</h2>
+    <p>Enter the pairing token printed in the bridge terminal on your PC.</p>
+    <input id="token" type="password" autocomplete="off" placeholder="Pairing token" />
+    <button id="pairBtn">Connect</button>
+  </section>
+
+  <main id="app" hidden>
+    <section class="card killbar">
+      <div>
+        <strong>Kill switch</strong>
+        <div id="killState" class="muted">off</div>
+      </div>
+      <button id="killBtn" class="danger">STOP EVERYTHING</button>
+      <button id="releaseBtn" hidden>Release</button>
+    </section>
+
+    <section class="card">
+      <h2>Pending approvals</h2>
+      <ul id="pending"><li class="muted">None</li></ul>
+    </section>
+
+    <section class="card">
+      <h2>Conversation</h2>
+      <div id="transcript" aria-live="polite"></div>
+      <div class="row">
+        <button id="micBtn">🎙️ Start listening</button>
+        <label class="muted"><input type="checkbox" id="speakToggle" checked /> Speak replies</label>
+      </div>
+      <form id="textForm" class="row">
+        <input id="textInput" type="text" placeholder="Or type a message" autocomplete="off" />
+        <button type="submit">Send</button>
+      </form>
+      <p id="speechNote" class="muted"></p>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>Audit log (latest)</summary>
+        <button id="auditBtn">Refresh</button>
+        <pre id="audit"></pre>
+      </details>
+    </section>
+  </main>
+
+  <script src="/app.js"><\/script>
+</body>
+</html>

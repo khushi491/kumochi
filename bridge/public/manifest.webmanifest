@@ -1,0 +1,15 @@
+{
+  "name": "Kumochi",
+  "short_name": "Kumochi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#14111d",
+  "theme_color": "#1f1b2e",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

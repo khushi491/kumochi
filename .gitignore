@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Local config and secrets
+.env
+.env.*
+!.env.example
+
+# Kumochi runtime state: audit log, approvals, kill switch, pairing token
+.kumochi/
+kumochi-state/
+pairing-token
+audit.jsonl
+approvals/
+kill-switch.json
+
+# The agent's dedicated workspace folder, if created inside the repo
+kumochi-workspace/
+workspace/
+
+# eve / build output
+.eve/
+.output/
+.vercel/
+.next/
+.nitro/
+dist/
+build/
+out/
+coverage/
+*.tsbuildinfo
+
+# TLS material for local HTTPS (never commit keys or certs)
+*.pem
+*.key
+*.crt
+certs/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
